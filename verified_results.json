@@ -1,0 +1,100 @@
+{
+  "Total Bookings": 4870,
+  "Completed Bookings": 4398,
+  "Cancelled Bookings": 472,
+  "Completion Rate": 0.9030800821355236,
+  "Net Booking Value": 3435006,
+  "Average Order Value": 781.0381991814461,
+  "Platform Fees": 811391.99,
+  "Average Rating": 4.451291627762216,
+  "Eligible Customers": 2019,
+  "Repeat Customers": 832,
+  "Non-repeat Customers": 1187,
+  "Repeat Rate": 0.4120851906884596,
+  "channel": {
+    "Ads": {
+      "eligible": 744,
+      "repeat": 221,
+      "rate": 0.2970430107526882
+    },
+    "Organic": {
+      "eligible": 888,
+      "repeat": 409,
+      "rate": 0.4605855855855856
+    },
+    "Referral": {
+      "eligible": 387,
+      "repeat": 202,
+      "rate": 0.5219638242894057
+    }
+  },
+  "first_outcome": {
+    "Completed": {
+      "eligible": 1825,
+      "repeat": 759,
+      "rate": 0.4158904109589041
+    },
+    "Customer cancelled": {
+      "eligible": 111,
+      "repeat": 55,
+      "rate": 0.4954954954954955
+    },
+    "Provider cancelled": {
+      "eligible": 83,
+      "repeat": 18,
+      "rate": 0.21686746987951808
+    }
+  },
+  "first_service_date": {
+    "2025-01": {
+      "eligible": 190,
+      "repeat": 86,
+      "rate": 0.45263157894736844
+    },
+    "2025-02": {
+      "eligible": 206,
+      "repeat": 95,
+      "rate": 0.46116504854368934
+    },
+    "2025-03": {
+      "eligible": 220,
+      "repeat": 91,
+      "rate": 0.41363636363636364
+    },
+    "2025-04": {
+      "eligible": 220,
+      "repeat": 90,
+      "rate": 0.4090909090909091
+    },
+    "2025-05": {
+      "eligible": 257,
+      "repeat": 99,
+      "rate": 0.3852140077821012
+    },
+    "2025-06": {
+      "eligible": 238,
+      "repeat": 89,
+      "rate": 0.3739495798319328
+    },
+    "2025-07": {
+      "eligible": 234,
+      "repeat": 96,
+      "rate": 0.41025641025641024
+    },
+    "2025-08": {
+      "eligible": 229,
+      "repeat": 89,
+      "rate": 0.388646288209607
+    },
+    "2025-09": {
+      "eligible": 218,
+      "repeat": 91,
+      "rate": 0.41743119266055045
+    },
+    "2025-10": {
+      "eligible": 7,
+      "repeat": 6,
+      "rate": 0.8571428571428571
+    }
+  }
+}

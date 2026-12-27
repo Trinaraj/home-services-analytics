@@ -184,7 +184,7 @@ ORDER BY flagged DESC;
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE VIEW customer_retention AS
 WITH numbered AS (
-    SELECT customer_id, booking_id, service_date, status, cancelled_by,
+    SELECT customer_id, booking_id, booked_on, service_date, status, cancelled_by,
            ROW_NUMBER() OVER (PARTITION BY customer_id
                               ORDER BY booked_on, booking_id)     AS booking_no
     FROM bookings
@@ -198,7 +198,8 @@ SELECT f.customer_id,
        CASE WHEN EXISTS (SELECT 1
                          FROM bookings later
                          WHERE later.customer_id  = f.customer_id
-                           AND later.booking_id  <> f.booking_id
+                           AND (later.booked_on, later.booking_id) > (f.booked_on, f.booking_id)
+                           AND later.service_date >= f.service_date
                            AND later.status       = 'Completed'
                            AND later.service_date <= f.service_date + 90)
             THEN 1 ELSE 0 END                                     AS repeat_90d

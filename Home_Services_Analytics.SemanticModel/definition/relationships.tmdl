@@ -1,0 +1,55 @@
+relationship bb92baa8-5a02-4ddd-a023-e800b38c96e7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: bookings.booked_on
+	toColumn: LocalDateTable_3c86ff05-7d1e-417c-9bdf-c188a67ba005.Date
+
+relationship b9a9e2d3-2f82-4ee6-971a-7e5dc15a507b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: bookings.service_date
+	toColumn: LocalDateTable_e24e611a-e591-4ddc-a8ef-c9e772256ac9.Date
+
+relationship 06251b50-ccf2-4293-b06b-1c62928a57cd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customers.signup_date
+	toColumn: LocalDateTable_38451c96-95a5-4eaa-a2fb-7f99278ad4c3.Date
+
+relationship AutoDetected_2ce0ef94-a517-4eb0-b563-e7e28f1654e3
+	fromColumn: bookings.customer_id
+	toColumn: customers.customer_id
+
+relationship 240442f4-8a3d-4679-a744-ad1979345b1d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: providers.joined_on
+	toColumn: LocalDateTable_0f72ab15-aa1c-4796-85e1-6df21db87214.Date
+
+relationship AutoDetected_3107c3c5-7aed-4652-b220-29000763cd8a
+	fromColumn: bookings.provider_id
+	toColumn: providers.provider_id
+
+relationship AutoDetected_f569872c-d599-4f6b-9630-fc42ec389f04
+	fromColumn: customers.city_id
+	toColumn: cities.city_id
+
+relationship AutoDetected_3dcb6f80-ff90-4ead-bc35-d2e48b6adab2
+	isActive: false
+	fromColumn: providers.city_id
+	toColumn: cities.city_id
+
+relationship AutoDetected_8b445a19-301c-4221-b632-2a22a7feb066
+	fromColumn: bookings.category_id
+	toColumn: categories.category_id
+
+relationship AutoDetected_4dffe14e-feb8-40d0-b04a-06fbfa215f41
+	isActive: false
+	fromColumn: providers.category_id
+	toColumn: categories.category_id
+
+relationship 65dfb1a9-d374-442e-83e6-5f5c663e6035
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customer_retention.first_service_date
+	toColumn: LocalDateTable_6e023ce9-6234-4885-a854-0b0f0802ec46.Date
+
+relationship AutoDetected_edc550bf-c428-4e61-8485-907fd1299eeb
+	fromColumn: customer_retention.customer_id
+	toColumn: customers.customer_id
+

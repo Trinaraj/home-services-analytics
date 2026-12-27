@@ -1,0 +1,19 @@
+// Model validation: run against the actual measures after Refresh.
+EVALUATE
+ROW(
+    "Total Bookings", [Total Bookings],
+    "Completed Bookings", [Completed Bookings],
+    "Cancelled Bookings", [Cancelled Bookings],
+    "Completion Rate", [Completion Rate],
+    "Net Booking Value", [Net Booking Value],
+    "Average Order Value", [Average Order Value],
+    "Platform Fees", [Platform Fees],
+    "Average Rating", [Average Rating],
+    "Eligible Customers", [Eligible Customers],
+    "Repeat Customers", [Repeat Customers],
+    "Repeat Rate", [Repeat Rate]
+)
+EVALUATE
+SUMMARIZECOLUMNS(customer_retention[channel], "Eligible", [Eligible Customers], "Repeat", [Repeat Customers], "Rate", [Repeat Rate])
+EVALUATE
+SUMMARIZECOLUMNS(customer_retention[first_outcome], "Eligible", [Eligible Customers], "Repeat", [Repeat Customers], "Rate", [Repeat Rate])

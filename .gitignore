@@ -1,0 +1,10 @@
+# Power BI machine-local cache and settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/unappliedChanges.json
+# Python
+__pycache__/
+*.pyc
+# Windows
+Thumbs.db
+Desktop.ini

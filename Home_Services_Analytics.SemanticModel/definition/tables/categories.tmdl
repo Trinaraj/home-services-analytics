@@ -1,0 +1,43 @@
+table categories
+	lineageTag: 44ef52ad-30b9-4b15-b5c7-787b7da58d13
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fa9a2196-65c3-4874-aa8a-6bf08f3a9778
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 0c96310f-20bb-4cf4-8fab-6cc0964134dc
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column platform_fee_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 479ac02a-4794-4285-bac3-c07761320a49
+		summarizeBy: none
+		sourceColumn: platform_fee_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition categories = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(Binary.FromText(Text.Combine({
+					  "Y2F0ZWdvcnlfaWQsY2F0ZWdvcnlfbmFtZSxwbGF0Zm9ybV9mZWVfcGN0CjEsSG9tZSBDbGVhbmluZywyMgoyLFNhbG9uIGF0IEhvbWUsMjUKMyxBQyBSZXBhaXIsMjQKNCxQbHVtYmluZyBhbmQgRWxlY3RyaWNhbCwyMAo1LFBlc3QgQ29udHJvbCwyNgo="
+				  }), BinaryEncoding.Base64), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"category_id", Int64.Type}, {"category_name", type text}, {"platform_fee_pct", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

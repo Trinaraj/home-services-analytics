@@ -1,0 +1,34 @@
+table cities
+	lineageTag: 39cfdbd0-4835-4b58-960b-b581bdbb6245
+
+	column city_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 45b208aa-c175-45f8-a4ea-3b22498db933
+		summarizeBy: none
+		sourceColumn: city_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_name
+		dataType: string
+		lineageTag: 992d4602-b9dd-416e-9ee4-a98c465a6c23
+		summarizeBy: none
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cities = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(Binary.FromText(Text.Combine({
+					  "Y2l0eV9pZCxjaXR5X25hbWUKMSxCZW5nYWx1cnUKMixEZWxoaQozLE11bWJhaQo0LEtvbGthdGEKNSxHdXdhaGF0aQo="
+				  }), BinaryEncoding.Base64), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"city_id", Int64.Type}, {"city_name", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

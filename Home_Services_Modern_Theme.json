@@ -1,0 +1,19 @@
+{
+  "name": "Home Services Modern",
+  "dataColors": [
+    "#07897E",
+    "#E38B43",
+    "#437EB6",
+    "#6F92B4",
+    "#54A8A0",
+    "#C9A34B",
+    "#7D6FA8",
+    "#93A3B7"
+  ],
+  "foreground": "#182D43",
+  "background": "#FFFFFF",
+  "tableAccent": "#07897E",
+  "good": "#07897E",
+  "neutral": "#C9A34B",
+  "bad": "#E38B43"
+}

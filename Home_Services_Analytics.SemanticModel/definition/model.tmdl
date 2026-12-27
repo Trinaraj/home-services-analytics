@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["bookings","customers","providers","cities","categories","customer_retention"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table bookings
+ref table DateTableTemplate_3876ae32-1e2a-4288-a26f-b9e9319f775e
+ref table LocalDateTable_3c86ff05-7d1e-417c-9bdf-c188a67ba005
+ref table LocalDateTable_e24e611a-e591-4ddc-a8ef-c9e772256ac9
+ref table customers
+ref table LocalDateTable_38451c96-95a5-4eaa-a2fb-7f99278ad4c3
+ref table providers
+ref table LocalDateTable_0f72ab15-aa1c-4796-85e1-6df21db87214
+ref table cities
+ref table categories
+ref table customer_retention
+ref table LocalDateTable_6e023ce9-6234-4885-a854-0b0f0802ec46
+
+ref cultureInfo en-US
+
